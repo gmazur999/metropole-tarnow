@@ -782,6 +782,22 @@ function updateInterface() {
         ? "Zatrzymaj symulację"
         : "Uruchom symulację";
 
+    const simToolbarBtn = $("simulationToolbarButton");
+    const simIconPlay = $("simIconPlay");
+    const simIconPause = $("simIconPause");
+
+    if (simToolbarBtn) {
+        simToolbarBtn.classList.toggle("is-running", simulationRunning);
+        simToolbarBtn.title = simulationRunning
+            ? "Zatrzymaj symulację"
+            : "Uruchom symulację";
+    }
+
+    if (simIconPlay && simIconPause) {
+        simIconPlay.hidden = simulationRunning;
+        simIconPause.hidden = !simulationRunning;
+    }
+
     if (nightMode && simulationRunning) {
         statusEl.textContent = "Przerwa nocna";
     } else if (simulationRunning) {

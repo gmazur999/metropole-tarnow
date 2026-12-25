@@ -6,7 +6,7 @@
     <title>METROPOLE</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23202a35'/%3E%3Ctext x='18' y='24' font-family='Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-    <link rel="stylesheet" href="style.css?v=2.4.1">
+    <link rel="stylesheet" href="style.css?v=2.4.2">
 </head>
 <body>
     <header class="topbar">
@@ -20,7 +20,11 @@
         <div class="topbar-right">
             <span id="simulationClock" class="simulation-clock">05:00</span>
             <span id="status" class="status">Symulacja zatrzymana</span>
-            <button id="menuButton" class="icon-button" title="Menu" aria-label="Menu">☰</button>
+            <button id="menuButton" class="icon-button" title="Menu" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
         </div>
     </header>
 
@@ -29,11 +33,48 @@
             <div id="cityMap"></div>
 
             <nav class="map-controls" aria-label="Narzędzia">
-                <button class="tool-button" data-panel="stopsPanel" title="Przystanki">●</button>
-                <button class="tool-button" data-panel="linesPanel" title="Linie">≋</button>
-                <button class="tool-button" data-panel="busesPanel" title="Autobusy">▰</button>
-                <button class="tool-button" id="simulationToolbarButton" title="Symulacja">▶</button>
-                <button class="tool-button" data-panel="legendPanel" title="Legenda">☷</button>
+                <button class="tool-button" data-panel="stopsPanel" title="Przystanki" aria-label="Przystanki">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21Z"/>
+                        <circle cx="12" cy="10.5" r="2.4"/>
+                    </svg>
+                </button>
+                <button class="tool-button" data-panel="linesPanel" title="Linie" aria-label="Linie">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="6" cy="18" r="2.2"/>
+                        <circle cx="18" cy="6" r="2.2"/>
+                        <path d="M8.2 18H13a3.5 3.5 0 0 0 0-7h-2a3.5 3.5 0 0 1 0-7h4.8"/>
+                    </svg>
+                </button>
+                <button class="tool-button" data-panel="busesPanel" title="Autobusy" aria-label="Autobusy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="5" y="3.5" width="14" height="14.5" rx="3"/>
+                        <path d="M5 10.5h14"/>
+                        <path d="M2.8 8v2.5M21.2 8v2.5"/>
+                        <path d="M7.5 18v2.2M16.5 18v2.2"/>
+                        <circle cx="8.5" cy="14.2" r="0.85" fill="currentColor" stroke="none"/>
+                        <circle cx="15.5" cy="14.2" r="0.85" fill="currentColor" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="tool-button" id="simulationToolbarButton" title="Uruchom symulację" aria-label="Symulacja">
+                    <svg id="simIconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z"/>
+                    </svg>
+                    <svg id="simIconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                        <rect x="6.5" y="5" width="4" height="14" rx="1.2"/>
+                        <rect x="13.5" y="5" width="4" height="14" rx="1.2"/>
+                    </svg>
+                </button>
+                <button class="tool-button" data-panel="legendPanel" title="Legenda" aria-label="Legenda">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="5.5" cy="7" r="1.4" fill="currentColor" stroke="none"/>
+                        <path d="M9.5 7H20"/>
+                        <circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+                        <path d="M9.5 12H20"/>
+                        <circle cx="5.5" cy="17" r="1.4" fill="currentColor" stroke="none"/>
+                        <path d="M9.5 17H20"/>
+                    </svg>
+                </button>
             </nav>
 
             <aside class="sidebar" id="toolPanel">
@@ -42,7 +83,11 @@
                         <div class="eyebrow">METROPOLE / NARZĘDZIA</div>
                         <h2 id="panelTitle">Przystanki</h2>
                     </div>
-                    <button id="closePanelButton" class="icon-button" title="Zamknij">×</button>
+                    <button id="closePanelButton" class="icon-button" title="Zamknij" aria-label="Zamknij">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
                 </div>
 
                 <section class="panel-content" id="stopsPanel" hidden>
@@ -122,7 +167,16 @@
                     <div id="busDetailView" hidden>
                         <button class="back-button" id="backToBusesButton">← Wszystkie autobusy</button>
                         <div class="detail-heading">
-                            <span class="detail-color bus-detail-icon">▰</span>
+                            <span class="detail-color bus-detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="3.5" width="14" height="14.5" rx="3"/>
+                                    <path d="M5 10.5h14"/>
+                                    <path d="M2.8 8v2.5M21.2 8v2.5"/>
+                                    <path d="M7.5 18v2.2M16.5 18v2.2"/>
+                                    <circle cx="8.5" cy="14.2" r="0.85" fill="currentColor" stroke="none"/>
+                                    <circle cx="15.5" cy="14.2" r="0.85" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </span>
                             <div>
                                 <div class="eyebrow">SZCZEGÓŁY AUTOBUSU</div>
                                 <h2 id="busDetailTitle">Autobus —</h2>
@@ -184,6 +238,6 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-    <script src="script.js?v=2.4.1"></script>
+    <script src="script.js?v=2.4.2"></script>
 </body>
 </html>
