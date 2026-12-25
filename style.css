@@ -1,0 +1,655 @@
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #202a35;
+    background: #f3f5f8;
+    font-synthesis: none;
+    --accent: #2868d7;
+    --border: #e5e9ef;
+    --muted: #788493;
+    --panel: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .42;
+}
+
+/* GÓRNY PASEK */
+
+.topbar {
+    height: 66px;
+    min-height: 66px;
+    flex: 0 0 66px;
+    position: relative;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #202a35;
+    border-radius: 11px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.brand-city, .eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .8px;
+    margin-top: 3px;
+}
+
+.simulation-clock {
+    min-width: 76px;
+    padding: 8px 12px;
+    color: #202a35;
+    background: #edf2f8;
+    border: 1px solid #dfe6ef;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.status {
+    padding: 7px 11px;
+    color: #647181;
+    background: #f1f3f6;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+    color: #394554;
+    font-size: 20px;
+}
+
+/* OBSZAR MAPY */
+
+.workspace {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.map-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+#cityMap {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #e9edf0;
+}
+
+/* NARZĘDZIA MAPY */
+
+.map-controls {
+    position: absolute;
+    z-index: 700;
+    top: 18px;
+    left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tool-button {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    color: #354252;
+    background: #fff;
+    border: 1px solid #e1e6ed;
+    border-radius: 50%;
+    box-shadow: 0 3px 12px #25364a18;
+    font-size: 19px;
+    font-weight: 700;
+    transition: .15s ease;
+}
+
+.tool-button:hover, .tool-button.active {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* PANELE */
+
+.sidebar {
+    position: absolute;
+    z-index: 800;
+    top: 18px;
+    left: 78px;
+    bottom: 18px;
+    width: 350px;
+    overflow: hidden auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px #1c2b3c20;
+    transform: translateX(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 20px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2, .detail-heading h2 {
+    margin: 4px 0 0;
+    font-size: 20px;
+}
+
+.panel-content {
+    padding: 18px 20px 22px;
+}
+
+.panel-description, .hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.hint {
+    margin: 12px 0 0;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.stat-row strong {
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #667384;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+input, select {
+    width: 100%;
+    height: 40px;
+    padding: 0 11px;
+    color: #263342;
+    background: #fff;
+    border: 1px solid #dfe5ec;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #2868d718;
+}
+
+.color-input {
+    padding: 4px;
+    height: 42px;
+}
+
+/* PRZYCISKI */
+
+.primary-button, .secondary-button, .danger-button {
+    width: 100%;
+    min-height: 39px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.primary-button {
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.primary-button:hover {
+    background: #1e58bd;
+}
+
+.secondary-button {
+    color: #344254;
+    background: #f4f6f9;
+    border: 1px solid #e2e7ed;
+}
+
+.danger-button {
+    color: #b13b3b;
+    background: #fff;
+    border: 1px solid #f0dada;
+}
+
+.button-pair {
+    display: flex;
+    gap: 8px;
+}
+
+.button-pair button {
+    flex: 1;
+}
+
+.section-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--border);
+}
+
+/* LISTY LINII I AUTOBUSÓW */
+
+h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+}
+
+.item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.line-item, .bus-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    text-align: left;
+    color: #293646;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: .15s ease;
+}
+
+.line-item:hover, .bus-item:hover {
+    border-color: #b7c9e6;
+    background: #f8faff;
+}
+
+.line-item.active, .bus-item.active {
+    border-color: var(--accent);
+    background: #f1f6ff;
+    box-shadow: 0 0 0 2px #2868d710;
+}
+
+.line-color, .bus-indicator {
+    width: 11px;
+    height: 30px;
+    flex: 0 0 11px;
+    border-radius: 5px;
+}
+
+.line-name, .bus-name {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* SZCZEGÓŁY */
+
+.back-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 22px 0;
+}
+
+.detail-color {
+    width: 13px;
+    height: 42px;
+    border-radius: 8px;
+    background: var(--accent);
+}
+
+.bus-detail-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #fff;
+    font-size: 19px;
+}
+
+.detail-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.detail-stat-grid > div {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.detail-stat-grid span, .overview-grid span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.detail-stat-grid strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.detail-stop-list {
+    padding-left: 22px;
+    color: #4b5969;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.route-edit-status {
+    margin-top: 12px;
+    padding: 10px;
+    color: #53647a;
+    background: #f2f6fc;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+/* LEGENDA */
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    color: #566273;
+    font-size: 12px;
+}
+
+.legend-stop {
+    width: 12px;
+    height: 12px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #2868d7;
+    box-shadow: 0 0 0 1px #2868d7;
+}
+
+.legend-bus {
+    width: 27px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #3498db;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.legend-route {
+    width: 30px;
+    height: 5px;
+    border-radius: 5px;
+    background: #3498db;
+}
+
+.selected-route {
+    height: 8px;
+    background: #2868d7;
+}
+
+/* PODSUMOWANIE */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.overview-grid > div {
+    padding: 13px 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.overview-grid strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 21px;
+}
+
+/* MENU */
+
+.menu-popover {
+    position: absolute;
+    z-index: 1200;
+    top: 58px;
+    right: 20px;
+    width: 190px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    box-shadow: 0 8px 28px #1c2b3c20;
+}
+
+.menu-popover button {
+    width: 100%;
+    padding: 11px;
+    text-align: left;
+    color: #394657;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.menu-popover button:hover {
+    background: #f2f5f9;
+}
+
+/* IKONY AUTOBUSÓW I PRZYSTANKÓW */
+
+.stop-icon-wrapper {
+    display: grid;
+    place-items: center;
+}
+
+.bus-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bus-marker {
+    min-width: 29px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    padding: 0 5px;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px #0004;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.bus-marker.selected {
+    outline: 3px solid #202a35;
+    outline-offset: 1px;
+}
+
+.bus-stop-icon {
+    width: 13px;
+    height: 13px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #2868d7;
+    box-shadow: 0 0 0 1px #174d9e, 0 1px 5px #0004;
+}
+
+.bus-stop-icon.selected {
+    width: 17px;
+    height: 17px;
+    background: #f39c12;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f39c12;
+}
+
+/* KONTROLKI LEAFLET */
+
+.leaflet-control-zoom {
+    margin: 18px 18px 0 0 !important;
+    border: 1px solid #e1e6ed !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #25364a18 !important;
+}
+
+.leaflet-control-zoom a {
+    color: #354252 !important;
+    border: 0 !important;
+}
+
+.leaflet-control-attribution {
+    margin: 0 8px 6px 0 !important;
+    padding: 3px 7px !important;
+    color: #66717e !important;
+    background: #ffffffd9 !important;
+    border-radius: 4px;
+    font-size: 9px !important;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* TELEFONY */
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .sidebar {
+        left: 70px;
+        right: 10px;
+        width: auto;
+    }
+
+    .map-controls {
+        left: 12px;
+    }
+
+    .tool-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .simulation-clock {
+        min-width: 65px;
+        padding: 7px 8px;
+        font-size: 13px;
+    }
+}

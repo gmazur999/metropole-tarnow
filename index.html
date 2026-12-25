@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METROPOLE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">M</div>
+            <div>
+                <div class="brand-name">METROPOLE</div>
+                <div class="brand-city">Tarnów · Polska</div>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span id="simulationClock" class="simulation-clock">05:00</span>
+            <span id="status" class="status">Symulacja zatrzymana</span>
+            <button id="menuButton" class="icon-button" title="Menu" aria-label="Menu">☰</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <section class="map-area">
+            <div id="cityMap"></div>
+
+            <nav class="map-controls" aria-label="Narzędzia">
+                <button class="tool-button" data-panel="stopsPanel" title="Przystanki">●</button>
+                <button class="tool-button" data-panel="linesPanel" title="Linie">≋</button>
+                <button class="tool-button" data-panel="busesPanel" title="Autobusy">▰</button>
+                <button class="tool-button" id="simulationToolbarButton" title="Symulacja">▶</button>
+                <button class="tool-button" data-panel="legendPanel" title="Legenda">☷</button>
+            </nav>
+
+            <aside class="sidebar" id="toolPanel">
+                <div class="panel-header">
+                    <div>
+                        <div class="eyebrow">METROPOLE / NARZĘDZIA</div>
+                        <h2 id="panelTitle">Przystanki</h2>
+                    </div>
+                    <button id="closePanelButton" class="icon-button" title="Zamknij">×</button>
+                </div>
+
+                <section class="panel-content" id="stopsPanel" hidden>
+                    <p class="panel-description">Zarządzaj punktami zatrzymania autobusów.</p>
+                    <div class="stat-row"><span>Liczba przystanków</span><strong id="stopCount">0</strong></div>
+                    <button id="addStopButton" class="primary-button">+ Dodaj przystanek</button>
+                    <button id="deleteStopButton" class="danger-button" disabled>Usuń zaznaczony</button>
+                    <p class="hint">Po włączeniu dodawania kliknij wybrane miejsce na mapie.</p>
+                </section>
+
+                <section class="panel-content" id="linesPanel" hidden>
+                    <div id="lineListView">
+                        <p class="panel-description">Linie autobusowe w mieście.</p>
+                        <div class="stat-row"><span>Utworzone linie</span><strong id="lineCount">0</strong></div>
+                        <div id="lineList" class="item-list"></div>
+                        <div class="section-divider"></div>
+                        <h3>Nowa linia</h3>
+                        <label for="lineNumber">Numer linii</label>
+                        <input id="lineNumber" type="text" placeholder="np. 9">
+                        <button id="createLineButton" class="primary-button">Rozpocznij tworzenie</button>
+                        <div class="button-pair">
+                            <button id="finishLineButton" class="secondary-button" disabled>Zakończ</button>
+                            <button id="cancelLineButton" class="secondary-button" disabled>Anuluj</button>
+                        </div>
+                        <button id="deleteLineButton" class="danger-button" disabled>Usuń zaznaczoną linię</button>
+                    </div>
+
+                    <div id="lineDetailView" hidden>
+                        <button class="back-button" id="backToLinesButton">← Wszystkie linie</button>
+                        <div class="detail-heading">
+                            <span class="detail-color" id="lineDetailSwatch"></span>
+                            <div>
+                                <div class="eyebrow">SZCZEGÓŁY LINII</div>
+                                <h2 id="lineDetailTitle">Linia —</h2>
+                            </div>
+                        </div>
+                        <div class="detail-stat-grid">
+                            <div><span>Długość</span><strong id="lineDetailDistance">—</strong></div>
+                            <div><span>Przystanki</span><strong id="lineDetailStops">—</strong></div>
+                        </div>
+                        <label for="lineDetailNumber">Numer linii</label>
+                        <input id="lineDetailNumber" type="text">
+                        <label for="lineDetailColor">Kolor linii</label>
+                        <input id="lineDetailColor" class="color-input" type="color" value="#3498db">
+                        <button id="saveLineDetailsButton" class="primary-button">Zapisz zmiany</button>
+                        <div class="section-divider"></div>
+                        <h3>Przebieg trasy</h3>
+                        <p class="hint">Możesz ponownie ustawić kolejność przystanków, klikając je na mapie.</p>
+                        <button id="editLineRouteButton" class="secondary-button">Edytuj przebieg trasy</button>
+                        <div id="lineRouteEditControls" hidden>
+                            <div class="route-edit-status" id="lineRouteEditStatus">Klikaj przystanki w nowej kolejności.</div>
+                            <button id="saveLineRouteButton" class="primary-button">Zapisz przebieg</button>
+                            <button id="cancelLineRouteButton" class="secondary-button">Anuluj edycję trasy</button>
+                        </div>
+                        <div class="section-divider"></div>
+                        <h3>Przystanki na trasie</h3>
+                        <ol id="lineDetailStopList" class="detail-stop-list"></ol>
+                        <button id="deleteLineDetailButton" class="danger-button">Usuń linię</button>
+                    </div>
+                </section>
+
+                <section class="panel-content" id="busesPanel" hidden>
+                    <div id="busListView">
+                        <p class="panel-description">Pojazdy przypisane do linii.</p>
+                        <div class="stat-row"><span>Liczba autobusów</span><strong id="busCount">0</strong></div>
+                        <div id="busList" class="item-list"></div>
+                        <div class="section-divider"></div>
+                        <h3>Nowy autobus</h3>
+                        <label for="busNameInput">Numer / nazwa autobusu</label>
+                        <input id="busNameInput" type="text" placeholder="np. 101">
+                        <label for="busLineSelect">Przypisana linia</label>
+                        <select id="busLineSelect"></select>
+                        <button id="addBusButton" class="primary-button">+ Dodaj autobus</button>
+                        <button id="deleteBusButton" class="danger-button" disabled>Usuń zaznaczony autobus</button>
+                    </div>
+
+                    <div id="busDetailView" hidden>
+                        <button class="back-button" id="backToBusesButton">← Wszystkie autobusy</button>
+                        <div class="detail-heading">
+                            <span class="detail-color bus-detail-icon">▰</span>
+                            <div>
+                                <div class="eyebrow">SZCZEGÓŁY AUTOBUSU</div>
+                                <h2 id="busDetailTitle">Autobus —</h2>
+                            </div>
+                        </div>
+                        <div class="detail-stat-grid">
+                            <div><span>Przypisana linia</span><strong id="busDetailLine">—</strong></div>
+                            <div><span>Kierunek</span><strong id="busDetailDirection">—</strong></div>
+                        </div>
+                        <label for="busDetailName">Numer / nazwa autobusu</label>
+                        <input id="busDetailName" type="text">
+                        <label for="busDetailLineSelect">Przypisana linia</label>
+                        <select id="busDetailLineSelect"></select>
+                        <button id="saveBusDetailsButton" class="primary-button">Zapisz zmiany</button>
+                        <div class="section-divider"></div>
+                        <p class="hint">W przyszłości w tym miejscu znajdą się m.in. dane o pasażerach, kursach i rozkładzie jazdy.</p>
+                        <button id="deleteBusDetailButton" class="danger-button">Usuń autobus</button>
+                    </div>
+                </section>
+
+                <section class="panel-content" id="legendPanel" hidden>
+                    <p class="panel-description">Oznaczenia używane na mapie.</p>
+                    <div class="legend-row"><span class="legend-stop"></span><span>Przystanek</span></div>
+                    <div class="legend-row"><span class="legend-bus">12</span><span>Autobus</span></div>
+                    <div class="legend-row"><span class="legend-route"></span><span>Trasa linii</span></div>
+                    <div class="legend-row"><span class="legend-route selected-route"></span><span>Zaznaczona linia</span></div>
+                </section>
+
+                <section class="panel-content" id="simulationPanel" hidden>
+                    <p class="panel-description">Sterowanie ruchem pojazdów.</p>
+                    <button id="simulationButton" class="primary-button">Uruchom symulację</button>
+                    <label for="simulationSpeed">Prędkość symulacji</label>
+                    <select id="simulationSpeed">
+                        <option value="1">1× — normalna</option>
+                        <option value="2">2× — szybka</option>
+                        <option value="4">4× — bardzo szybka</option>
+                        <option value="8">8×</option>
+                        <option value="16">16×</option>
+                    </select>
+                    <p id="toolDescription" class="hint">Gotowe.</p>
+                </section>
+
+                <section class="panel-content" id="overviewPanel" hidden>
+                    <p class="panel-description">Aktualny stan sieci komunikacyjnej.</p>
+                    <div class="overview-grid">
+                        <div><strong id="overviewStopCount">0</strong><span>Przystanki</span></div>
+                        <div><strong id="overviewLineCount">0</strong><span>Linie</span></div>
+                        <div><strong id="overviewBusCount">0</strong><span>Autobusy</span></div>
+                    </div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <div class="menu-popover" id="menuPopover" hidden>
+        <button data-panel="overviewPanel">Przegląd sieci</button>
+        <button data-panel="legendPanel">Legenda mapy</button>
+        <button data-panel="simulationPanel">Ustawienia symulacji</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
